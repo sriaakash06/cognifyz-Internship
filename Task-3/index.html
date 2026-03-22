@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS & Responsive Design</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Cognifyz</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="d-flex align-items-center justify-content-center text-center text-white vh-100">
+        <div class="container hero-content">
+            <h1 class="display-3 fw-bold mb-4 animate-fade-in-down">Welcome to my page.</h1>
+            <p class="lead mb-5 animate-fade-in-up">Building smart, scalable, and user-focused digital experiences</p>
+            <a href="#features" class="btn btn-primary btn-lg rounded-pill animate-bounce">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Key Features</h2>
+                <p class="text-muted">Explore what makes this design unique.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm feature-card">
+                        <div class="card-body text-center">
+                            <i class="bi bi-laptop fs-1 text-primary mb-3"></i>
+                            <h5 class="card-title">Fully Responsive</h5>
+                            <p class="card-text">Looks great on all devices, from desktops to smartphones.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm feature-card">
+                        <div class="card-body text-center">
+                            <i class="bi bi-palette fs-1 text-primary mb-3"></i>
+                            <h5 class="card-title">Modern Design</h5>
+                            <p class="card-text">Clean, aesthetic UI with curated color palettes and typography.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm feature-card">
+                        <div class="card-body text-center">
+                            <i class="bi bi-lightning fs-1 text-primary mb-3"></i>
+                            <h5 class="card-title">Fast Performance</h5>
+                            <p class="card-text">Optimized code for smooth animations and quick load times.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://placehold.co/600x400/6610f2/ffffff?text=About+Us" alt="About Image" class="img-fluid rounded shadow-lg animate-slide-in-left">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-4">About the Project</h2>
+                    <p class="lead">This project demonstrates the power of combining Bootstrap's rapid development features with custom, advanced CSS styling.</p>
+                    <p>We focus on creating immersive experiences using subtle animations, smooth transitions, and a solid grid system that adapts to any screen size.</p>
+                    <a href="#" class="btn btn-outline-dark mt-3">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-body p-5">
+                            <h2 class="text-center fw-bold mb-5">Contact Us</h2>
+                            <form>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="floatingName" placeholder="Your Name">
+                                    <label for="floatingName">Name</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="floatingEmail" placeholder="name@example.com">
+                                    <label for="floatingEmail">Email address</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <textarea class="form-control" placeholder="Leave a comment here" id="floatingMessage" style="height: 150px"></textarea>
+                                    <label for="floatingMessage">Message</label>
+                                </div>
+                                <div class="d-grid">
+                                    <button class="btn btn-primary btn-lg" type="submit">Send Message</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Cognifyz. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;">
+
+    <div style="background-color: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 100%; max-width: 400px;">
+        <h2 style="text-align: center; color: #333; margin-bottom: 20px;">Register</h2>
+
+        <!-- Server-side Feedback -->
+        <% if (error) { %>
+            <div style="background-color: #ffdddd; color: #d8000c; padding: 10px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #d8000c;">
+                <%= error %>
+            </div>
+        <% } %>
+        <% if (success) { %>
+            <div style="background-color: #ddffdd; color: #4f8a10; padding: 10px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #4f8a10;">
+                <%= success %>
+            </div>
+        <% } %>
+
+        <!-- Client-side Error Container -->
+        <div id="client-error" style="display: none; background-color: #ffdddd; color: #d8000c; padding: 10px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #d8000c;"></div>
+
+        <form id="regForm" action="/submit" method="POST" onsubmit="return validateForm()">
+            <div style="margin-bottom: 15px;">
+                <label for="name" style="display: block; margin-bottom: 5px; color: #666;">Name:</label>
+                <input type="text" id="name" name="name" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="email" style="display: block; margin-bottom: 5px; color: #666;">Email:</label>
+                <input type="email" id="email" name="email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="password" style="display: block; margin-bottom: 5px; color: #666;">Password:</label>
+                <input type="password" id="password" name="password" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;">
+                <small style="color: #999;">Must be at least 8 characters</small>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="age" style="display: block; margin-bottom: 5px; color: #666;">Age:</label>
+                <input type="number" id="age" name="age" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: flex; align-items: center; color: #666;">
+                    <input type="checkbox" id="terms" name="terms" style="margin-right: 10px;">
+                    I agree to the terms and conditions
+                </label>
+            </div>
+
+            <button type="submit" style="width: 100%; background-color: #5cb85c; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById('name').value;
+            var email = document.getElementById('email').value;
+            var password = document.getElementById('password').value;
+            var age = document.getElementById('age').value;
+            var terms = document.getElementById('terms').checked;
+            
+            var errorDiv = document.getElementById('client-error');
+            var errors = [];
+
+            if (name.trim() === "") {
+                errors.push("Name is required.");
+            }
+
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                errors.push("Invalid email address.");
+            }
+
+            if (password.length < 8) {
+                errors.push("Password must be at least 8 characters.");
+            }
+
+            if (age === "" || isNaN(age) || parseInt(age) < 18) {
+                errors.push("You must be at least 18 years old.");
+            }
+
+            if (!terms) {
+                errors.push("You must accept the terms.");
+            }
+
+            if (errors.length > 0) {
+                errorDiv.innerHTML = errors.join("<br>");
+                errorDiv.style.display = "block";
+                return false; // Prevent submission
+            }
+
+            errorDiv.style.display = "none";
+            return true; // Allow submission
+        }
+    </script>
+</body>
+</html>
